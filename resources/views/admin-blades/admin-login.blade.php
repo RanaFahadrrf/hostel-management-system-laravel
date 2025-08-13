@@ -9,11 +9,7 @@
             <i class="bi bi-shield-lock"></i> Admin Login
         </h3>
 
-        @if(session('error'))
-            <div class="alert alert-danger py-2">{{ session('error') }}</div>
-        @endif
-
-        <form method="POST" action="{{route('admin-process-login')}}">
+        <form method="POST" action="{{ route('admin-process-login') }}">
             @csrf
 
             <div class="mb-3">
@@ -45,15 +41,38 @@
             </div>
         </form>
 
-        
-    <!-- Back to Landing Page Button -->
+        <!-- Back to Landing Page Button -->
         <div class="text-center mt-3">
             <a href="{{ route('home') }}" class="btn btn-link text-decoration-none">
                 <i class="fa-solid fa-arrow-left"></i> Back to Selection Page
             </a>
         </div>
-      
     </div>
 </div>
 
+<!-- SweetAlert2 & Animate.css -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+@if(session('error'))
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        Swal.fire({
+            icon: 'error',
+            title: 'Login Failed',
+            text: '{{ session('error') }}',
+            confirmButtonText: 'Try Again',
+            confirmButtonColor: '#d33',
+            background: '#fff',
+            color: '#000',
+            showClass: {
+                popup: 'animate__animated animate__fadeInDown'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeOutUp'
+            }
+        });
+    });
+</script>
+@endif
 @endsection

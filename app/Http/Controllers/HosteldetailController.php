@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin;
 use App\Models\Hosteldetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Notifications\NewHostelAdded;
 use Illuminate\Support\Facades\Validator;
 
 class HosteldetailController extends Controller
@@ -13,17 +15,20 @@ class HosteldetailController extends Controller
 
      public function hostelDetailRegisterHostel(Request $request)
     {
+        // return $request;
         $hostelOwner = Auth::guard('hostelowner')->user();
         // return $hostelOwner->id;
     
         $credentials = Validator::make($request->all(),
         [
             'hostel_name' => 'required|string',
-            'location' => 'required',
+            // 'location' => 'required',
             'city' => 'required',
             'contact' => 'required',
             'description' => 'required',
             'main_image' => 'required',
+             'latitude' => 'required',
+              'longitude' => 'required',
 
             //Below is the validation for rooms.
             'rooms' => 'required|array',
@@ -57,8 +62,8 @@ class HosteldetailController extends Controller
                 'status' => 'pending',
                 'image' => $imageName,
                 'hostelowner_id' => $hostelOwner->id,
-                'latitude' => 10.2 , 
-                'longitude' => 300.90,
+                'latitude' => $request->latitude, 
+                'longitude' => $request->longitude,
  
         ]);
     // return $hostel->id;
@@ -76,6 +81,14 @@ class HosteldetailController extends Controller
 
         if($hostel)
         {
+            // Notify all admins
+            $admins = Admin::all();
+            foreach ($admins as $admin) {
+                $admin->notify(new NewHostelAdded($hostel));
+                }
+
+    // return redirect()->back()->with('success', 'Hostel added successfully and admin has been notified.');
+
             // return "Data Saved in DB Successfully";
            $hostels = $hostelOwner->hostels;
         //  $selectedHostelId = $request->input('hostel_id') ?? $hostels->first()->id ?? null;

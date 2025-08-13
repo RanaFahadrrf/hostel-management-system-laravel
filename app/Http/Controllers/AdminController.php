@@ -78,8 +78,9 @@ class AdminController extends Controller
         $admin = Auth::guard('admin')->user();
          return redirect()->route('admin-dashboard');
     }
-       return back()->withErrors(['email' => 'Invalid login credentials']);
-    // return "Login Failed";
+
+        return back()->with('error', 'Invalid email or password.');
+         // return "Login Failed";
 
     }
 
@@ -166,10 +167,10 @@ class AdminController extends Controller
         // $hostel = Hosteldetail::findOrFail($id);
         //  $hostels = Hosteldetail::with('hostelowner')->get();
       
-        $hostel = Hosteldetail::with('hostelOwner')->findOrFail($id);
+          $hostel = Hosteldetail::with('hostelOwner')->findOrFail($id);
           $hostel->status = 'approved';
           $hostel->save();
-    //    dd($hostel);
+         //    dd($hostel);
         // return $hostel;
 
           // Notify the owner
@@ -210,14 +211,25 @@ class AdminController extends Controller
 
         $hostelOwners = Hostelowner::where('name', 'like', "%{$search}%")
             ->orWhere('email', 'like', "%{$search}%")
-            ->withCount('hosteldetails')
+            ->withCount('hostels')
             ->get();
 
         $hostels = Hosteldetail::where('name', 'like', "%{$search}%")
-            ->orWhere('address', 'like', "%{$search}%")
-            ->with('hostelowner')
+            ->orWhere('city', 'like', "%{$search}%")
+            ->with('hostelowner')       
             ->get();
 
-        return view('admin.search', compact('search', 'hostelOwners', 'hostels'));
+        // return view('admin.search', compact('search', 'hostelOwners', 'hostels'));
+         return view('hostelowner-blades.hostelowner-mapchecking', compact('search', 'hostelOwners', 'hostels'));
+    }
+
+
+
+
+    public function example()
+    {
+        $hostels = Hosteldetail::where('status' , 'approved')->with('hostelRooms')->get();
+        // return $hostels;
+        return view('hostelowner-blades.hostelowner-mapchecking', compact('hostels'));
     }
 }

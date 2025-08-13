@@ -7,6 +7,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\HostelroomController;
 use App\Http\Controllers\HostelownerController;
 use App\Http\Controllers\HosteldetailController;
+use App\Http\Controllers\AdminNotificationController;
 use App\Http\Controllers\HostelOwnerNotificationController;
 
 Route::get('/', function () {
@@ -76,22 +77,25 @@ Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin-d
         Route::get('/admin/dashboard/hostels/{id}', [AdminController::class, 'landingDetails'])->name('admin-hostelowners-hostels');
 });
 
-// Route::middleware(['auth:hostelowner'])->group(function () {
-//     Route::get('/hostelowner/notifications', [HostelOwnerNotificationController::class, 'index'])->name('hostelowner.notifications');
-//     Route::post('/hostelowner/notifications/mark-as-read', [HostelOwnerNotificationController::class, 'markAsRead'])->name('hostelowner.notifications.markAsRead');
-// });
 
-// routes/web.php
-// Route::middleware(['auth:hostelowner'])->group(function () {
-//     Route::get('/hostelowner/notifications', [HostelOwnerController::class, 'getNotifications'])
-//         ->name('hostelowner.notifications');
-//     Route::post('/hostelowner/notifications/read', [HostelOwnerController::class, 'markNotificationsAsRead'])
-//         ->name('hostelowner.notifications.markAsRead');
-// });
 
+
+//Below are the routes for hostelowner(owner gets notified when admin approves the hostel).
 Route::middleware('auth:hostelowner')->group(function () {
     Route::get('/notifications', [HostelOwnerNotificationController::class, 'index'])->name('hostelowner.notifications');
     Route::post('/notifications/read', [HostelOwnerNotificationController::class, 'markAsRead'])->name('hostelowner.notifications.read');
 });
 
 
+
+//Below are the routes for admin notifications(admin gets notified when hostelowner adds new hostel).
+Route::middleware('auth:admin')->group(function () {
+    Route::get('/admin-notifications', [AdminNotificationController::class, 'index'])->name('admin.notifications');
+    Route::post('/admin-notifications/read', [AdminNotificationController::class, 'markAsRead'])->name('admin.notifications.read');
+});
+
+
+
+
+Route::get('/map', [AdminController::class, 'example'])->name('map');
+Route::get('search', [AdminController::class, 'search'])->name('admin.search');

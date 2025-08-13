@@ -18,8 +18,23 @@
 </div>
 
 
+  <div class="d-flex align-items-center gap-3">
+        
+        {{-- Notifications --}}
+        <div class="dropdown">
+            <button class="btn btn-outline-primary position-relative" type="button" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-solid fa-bell"></i>
+                <span id="unreadCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    0
+                </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg p-2" aria-labelledby="notificationDropdown" id="notificationList" style="width: 350px; max-height: 400px; overflow-y: auto;">
+                <li class="dropdown-item text-center text-muted">Loading...</li>
+            </ul>
+        </div>
 
-
+        <button id="markReadBtn" class="btn btn-sm btn-outline-success">Mark all as read</button>
+  </div>
     
     {{-- Stats Cards --}}
     <div class="row g-4 mb-4">
@@ -244,3 +259,37 @@
 }
 </style>
 @endsection
+
+@push('scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+function loadNotifications() {
+    $.get("{{ route('admin.notifications') }}", function(data) {
+        $("#unreadCount").text(data.unread_count);
+        let html = '';
+        if (data.notifications.length === 0) {
+            html = '<li class="dropdown-item text-muted text-center">No notifications</li>';
+        } else {
+            data.notifications.forEach(function(n) {
+                html += `
+                    <li class="dropdown-item border-bottom small">
+                        <div class="fw-bold">${n.data.title}</div>
+                        <div>${n.data.message}</div>
+                        <div class="text-muted">${n.created_at}</div>
+                    </li>
+                `;
+            });
+        }
+        $("#notificationList").html(html);
+    });
+}
+$("#markReadBtn").click(function() {
+    $.post("{{ route('admin.notifications.read') }}", {_token: "{{ csrf_token() }}"}, function() {
+        loadNotifications();
+    });
+});
+loadNotifications();
+setInterval(loadNotifications, 10000);
+</script>
+@endpush
+
