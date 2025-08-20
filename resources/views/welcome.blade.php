@@ -40,10 +40,17 @@
                 <i class="fa-solid fa-user-graduate fa-3x mb-3 text-info"></i>
                 <h4 class="fw-semibold">Student</h4>
                 <p class="text-muted">Search and book rooms, view hostel details.</p>
-                <a href="" class="btn btn-outline-info w-100 mt-3">Login as Student</a>
+                <a href="{{ route('student.show-login') }}" class="btn btn-outline-info w-100 mt-3">Login as Student</a>
             </div>
         </div>
     </div>
+</div>
+
+<!-- Browse Hostels Button -->
+<div class="text-center mt-5">
+    <a href="{{ route('student.show-dashboard') }}" class="btn btn-gradient px-5 py-3 rounded-pill shadow-lg">
+        <i class="fa-solid fa-bed me-2"></i> Browse Hostels
+    </a>
 </div>
 
 <style>
@@ -54,10 +61,19 @@
         transform: translateY(-5px);
         box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
     }
+    .btn-gradient {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        border: none;
+    }
+    .btn-gradient:hover {
+        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+        color: white;
+    }
 </style>
 @endsection
-
-
-
-
-

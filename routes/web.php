@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\HostelroomController;
 use App\Http\Controllers\HostelownerController;
@@ -96,6 +97,43 @@ Route::middleware('auth:admin')->group(function () {
 
 
 
+// Not using the below 2 routes. These were just for checking purpose only.
+// Route::get('/map', [AdminController::class, 'example'])->name('map');
+// Route::get('search', [AdminController::class, 'search'])->name('admin.search');
 
-Route::get('/map', [AdminController::class, 'example'])->name('map');
-Route::get('search', [AdminController::class, 'search'])->name('admin.search');
+
+
+
+
+
+Route::get('/student.show-signup',[StudentController::class , 'showStudentSignupPage'])
+     ->name('student.show-signup');
+Route::post('/student-processsignup',[StudentController::class , 'studentProcessSignup'])->name('student.process-signup');
+Route::get('/student.show-login',[StudentController::class , 'showStudentLoginPage'])
+      ->name('student.show-login');
+Route::post('/student.process-login',[StudentController::class , 'studentProcessLogin'])
+     ->name('student.process-login');
+Route::post('/student.check-authentication',[StudentController::class , 'checkAuthentication'])
+     ->name('student.authenticate');
+// Route::get('/student-map', [StudentController::class, 'example'])->name('student.map');
+Route::get('student-search', [StudentController::class, 'search'])->name('student.search');
+Route::get('student-dashboard', [StudentController::class, 'showStudentDashboard'])->name('student.show-dashboard');
+Route::post('/booking-store', [StudentController::class, 'storeBooking'])->name('student.booking.store');
+
+
+
+
+
+
+Route::get('/book-room/{hostel}/{room}', [BookingController::class, 'startBooking'])->name('student.book');
+Route::get('/booking-form/{hostel}/{room}', [BookingController::class, 'bookingForm'])->name('student.booking.form');  //figure-out why post is used here??
+
+// It is important to note that a controller function must be made in the controller of the table who is doing the task. Like in the case student makes a booking then a booking-function will be made in StudentController file.
+
+
+                               
+                                //  Route::get('/auth/google/callback', [SocialLoginController::class, 'handleGoogleCallback'])
+                                //       ->name('google.callback');
+// web.php
+// Route::get('/hostel-owners/filter', [AdminController::class, 'filter'])->name('hostelowners.filter');
+Route::get('/filter-hostel-owners', [AdminController::class, 'filterHostelOwners'])->name('hostelowners.filter');

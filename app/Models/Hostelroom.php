@@ -28,5 +28,17 @@ class Hostelroom extends Model
         {
             return $this->belongsTo(Hosteldetail::class);
         }
+
+          public function bookings()
+        {
+            return $this->hasMany(Booking::class, 'hostelroom_id');
+        }
+
+        // public function bookings()
+        //     {
+        //         return $this->hasMany(Booking::class, 'hostelroom_id');
+        //         // return $this->hasMany(Booking::class);
+                
+        //     }
         
 }

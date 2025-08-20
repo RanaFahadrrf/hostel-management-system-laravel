@@ -7,7 +7,7 @@
     <h2 class="fw-bold text-primary mb-4">🏠 Browse Hostels</h2>
 
     <!-- Search Form -->
-    <form method="GET" action="{{ route('admin.search') }}" class="card shadow-sm p-3 rounded-3 mb-4">
+    <form method="GET" action="{{ route('student.search') }}" class="card shadow-sm p-3 rounded-3 mb-4">
         <div class="row g-3 align-items-end">
             <div class="col-md-10">
                 <label class="form-label fw-semibold">Search</label>
@@ -110,8 +110,8 @@
                                                     </td>
                                                     <td>
                                                         @if($room->status === 'available')
-                                                            <a href="{{ route('map', ['roomId' => $room->id , 'hostelId' => $hostel->id]) }}" 
-                                                               class="badge bg-primary text-decoration-none px-3 py-2">
+                                                           <a href="{{ route('student.book', ['hostel' => $hostel->id, 'room' => $room->id]) }}" 
+                                                            class="badge bg-primary text-decoration-none px-3 py-2">
                                                                 Book Now
                                                             </a>
                                                         @else
